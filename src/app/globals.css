@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@layer base {
+    :root {
+        --font-display: var(--font-playfair);
+    }
+
+    body {
+        font-family: var(--font-geist), sans-serif;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display), serif;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f472b6, #e11d48);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #fb7185, #be123c);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #f472b6 #0a0a0a;
+}
+
+:root {
+    background: radial-gradient(ellipse at 70% 50%, #3a1525 0%, #1a1a1a 60%);
+}
+
+.container {
+    max-width: 1152px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+button {
+    cursor: pointer;
+}
