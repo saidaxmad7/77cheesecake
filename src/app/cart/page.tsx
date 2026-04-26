@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import Image from "next/image";
 import Link from "next/link";
 import { Trash2, ShoppingBag, ArrowLeft, Plus, Minus } from "lucide-react";
 import Wishlist from "@/components/wishlist/Wishlist";
+import OrderModal from "@/components/OrderModal";
 
 export default function CartPage() {
     const { cart, increase, decrease, removeFromCart, clearCart } = useCart();
+    const [modalOpen, setModalOpen] = useState(false);
 
     const total = cart.reduce(
         (sum, item) => sum + item.price * item.quantity,
@@ -49,13 +52,13 @@ export default function CartPage() {
                             <ShoppingBag size={36} />
                         </div>
                         <p className='text-[#3e2723]/60 text-base sm:text-lg font-medium'>
-                            Savat hozircha bo‘sh
+                            Savat hozircha bo'sh
                         </p>
                         <Link
                             href='/#katalog'
                             className='bg-[#4a5d23] text-white px-6 sm:px-8 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[#3a4d18] transition-colors'
                         >
-                            Katalogga o‘tish
+                            Katalogga o'tish
                         </Link>
                     </div>
                 ) : (
@@ -84,7 +87,7 @@ export default function CartPage() {
                                             {(
                                                 item.price * item.quantity
                                             ).toLocaleString()}{" "}
-                                            so‘m
+                                            so'm
                                         </p>
                                         <p className='text-[#3e2723]/40 text-xs sm:text-sm'>
                                             {item.price.toLocaleString()} ×{" "}
@@ -166,30 +169,29 @@ export default function CartPage() {
                                             Jami:
                                         </span>
                                         <span className='text-[#4a5d23] font-bold text-lg sm:text-xl'>
-                                            {total.toLocaleString()} so‘m
+                                            {total.toLocaleString()} so'm
                                         </span>
                                     </div>
                                 </div>
 
-                                <a
-                                    href='https://t.me/cheesecake77_uz'
-                                    target='_blank'
-                                    rel='noopener noreferrer'
+                                <button
+                                    onClick={() => setModalOpen(true)}
                                     className='w-full bg-[#4a5d23] text-white py-3.5 sm:py-4 rounded-xl sm:rounded-2xl font-bold text-sm uppercase tracking-wider hover:bg-[#3a4d18] transition-colors flex items-center justify-center gap-2'
                                 >
                                     <ShoppingBag size={17} />
                                     Buyurtma berish
-                                </a>
-
-                                <p className='text-center text-[#3e2723]/40 text-xs mt-3 sm:mt-4'>
-                                    Telegram orqali buyurtma beriladi
-                                </p>
+                                </button>
                             </div>
                         </div>
                     </div>
                 )}
             </div>
             <Wishlist />
+            <OrderModal
+                isOpen={modalOpen}
+                onClose={() => setModalOpen(false)}
+                total={total}
+            />
         </main>
     );
 }
