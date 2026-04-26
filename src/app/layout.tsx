@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { CartProvider } from "@/context/CartContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 
 const geist = Geist({
     variable: "--font-geist",
@@ -55,9 +56,11 @@ export default function RootLayout({
         <html lang='uz' className={`${geist.variable} ${playfair.variable}`}>
             <body className='min-h-screen flex flex-col bg-dark text-white antialiased'>
                 <CartProvider>
-                    <Header />
-                    <main className='flex-1'>{children}</main>
-                    <Footer />
+                    <WishlistProvider>
+                        <Header />
+                        <main className='flex-1'>{children}</main>
+                        <Footer />
+                    </WishlistProvider>
                 </CartProvider>
             </body>
         </html>

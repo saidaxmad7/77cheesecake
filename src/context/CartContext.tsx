@@ -1,7 +1,8 @@
 "use client";
+
 import { createContext, useContext, useEffect, useState } from "react";
 
-type CartItem = {
+export type CartItem = {
     id: number;
     name: string;
     price: number;
@@ -15,11 +16,13 @@ type CartContextType = {
     removeFromCart: (id: number) => void;
     increase: (id: number) => void;
     decrease: (id: number) => void;
+    clearCart: () => void;
+    count: number;
 };
 
 const CartContext = createContext<CartContextType | null>(null);
 
-export function CartProvider({ children }: { children: React.ReactNode }) {
+export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     const [cart, setCart] = useState<CartItem[]>([]);
 
     useEffect(() => {
@@ -33,10 +36,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
     const addToCart = (item: Omit<CartItem, "quantity">) => {
         setCart((prev) => {
-            const exist = prev.find((i) => i.id === item.id);
-            if (exist) {
-                return prev.map((i) =>
-                    i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i,
+            const existing = prev.find((p) => p.id === item.id);
+            if (existing) {
+                return prev.map((p) =>
+                    p.id === item.id ? { ...p, quantity: p.quantity + 1 } : p,
                 );
             }
             return [...prev, { ...item, quantity: 1 }];
@@ -44,38 +47,50 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
 
     const removeFromCart = (id: number) => {
-        setCart((prev) => prev.filter((i) => i.id !== id));
+        setCart((prev) => prev.filter((p) => p.id !== id));
     };
 
     const increase = (id: number) => {
         setCart((prev) =>
-            prev.map((i) =>
-                i.id === id ? { ...i, quantity: i.quantity + 1 } : i,
+            prev.map((p) =>
+                p.id === id ? { ...p, quantity: p.quantity + 1 } : p,
             ),
         );
     };
 
     const decrease = (id: number) => {
         setCart((prev) =>
-            prev.map((i) =>
-                i.id === id && i.quantity > 1
-                    ? { ...i, quantity: i.quantity - 1 }
-                    : i,
-            ),
+            prev
+                .map((p) =>
+                    p.id === id ? { ...p, quantity: p.quantity - 1 } : p,
+                )
+                .filter((p) => p.quantity > 0),
         );
     };
 
+    const clearCart = () => setCart([]);
+
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+
     return (
         <CartContext.Provider
-            value={{ cart, addToCart, removeFromCart, increase, decrease }}
+            value={{
+                cart,
+                addToCart,
+                removeFromCart,
+                increase,
+                decrease,
+                clearCart,
+                count,
+            }}
         >
             {children}
         </CartContext.Provider>
     );
-}
+};
 
 export const useCart = () => {
     const context = useContext(CartContext);
-    if (!context) throw new Error("Cart ishlamayapti");
+    if (!context) throw new Error("useCart must be used inside CartProvider");
     return context;
 };
