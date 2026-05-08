@@ -57,8 +57,8 @@ export default function Header() {
                                 className='object-cover w-full h-full'
                             />
                         </div>
-                        <span className='font-sans text-[#3e2723] text-xl font-bold tracking-tight'>
-                            77 Cheesecake
+                        <span className='font-[Oswald] font-normal uppercase text-[#3e2723] text-xl tracking-tight'>
+                            77Cheesecake
                         </span>
                     </Link>
 
